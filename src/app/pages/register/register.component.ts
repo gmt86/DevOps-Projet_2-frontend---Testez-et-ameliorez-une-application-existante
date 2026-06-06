@@ -5,6 +5,7 @@ import { MaterialModule } from '../../shared/material.module';
 import { UserService } from '../../core/service/user.service';
 import { Register } from '../../core/models/Register';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { Route, Router } from '@angular/router';
 
 @Component({
   selector: 'app-register',
@@ -19,6 +20,10 @@ export class RegisterComponent implements OnInit {
   private destroyRef = inject(DestroyRef);
   registerForm: FormGroup = new FormGroup({});
   submitted: boolean = false;
+
+  constructor (private router: Router) {
+    
+  }
 
   ngOnInit() {
     this.registerForm = this.formBuilder.group(
@@ -35,6 +40,8 @@ export class RegisterComponent implements OnInit {
     return this.registerForm.controls;
   }
 
+  
+  
   onSubmit(): void {
     this.submitted = true;
     if (this.registerForm.invalid) {
@@ -51,7 +58,8 @@ export class RegisterComponent implements OnInit {
       .subscribe(
       () => {
         alert('SUCCESS!! :-)');
-        // TODO : router l'utilisateur vers la page de login
+        //  router l'utilisateur vers la page de login
+       this.router.navigateByUrl('login');
       },
     );
   }
