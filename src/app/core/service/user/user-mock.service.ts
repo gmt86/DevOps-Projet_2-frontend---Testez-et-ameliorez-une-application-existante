@@ -1,5 +1,5 @@
-import {Register} from '../models/Register';
-import {Login} from '../models/Login';
+import {Register} from '../../models/Register';
+import {Login} from '../../models/Login';
 import {Observable, of} from 'rxjs';
 
 
@@ -9,7 +9,7 @@ export class UserMockService {
     return of();
   }
 
-   login(user: Login): Observable<Object> {
+   login(user: Login): Observable<String> {
     return of();
   }
 }

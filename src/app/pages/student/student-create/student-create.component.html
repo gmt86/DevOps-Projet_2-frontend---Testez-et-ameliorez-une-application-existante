@@ -1,0 +1,109 @@
+<div class="card">
+  <h5 class="card-header">Ajouter un étudiant</h5>
+  <div class="card-body">
+    <form [formGroup]="studentForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label>Matricule *</label>
+        <input
+          type="text"
+          formControlName="matricule"
+          class="form-control"
+          [ngClass]="{ 'is-invalid': submitted && form['matricule'].errors }"
+        />
+        @if (submitted && form['matricule'].errors) {
+          <div class="invalid-feedback">
+            @if (form['matricule'].errors?.['required']) {
+              <div>Matricule est requis</div>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="form-row">
+        <div class="form-group col-5">
+          <label>Prénom *</label>
+          <input
+            type="text"
+            formControlName="firstName"
+            class="form-control"
+            [ngClass]="{ 'is-invalid': submitted && form['firstName'].errors }"
+          />
+          @if (submitted && form['firstName'].errors) {
+            <div class="invalid-feedback">
+              @if (form['firstName'].errors?.['required']) {
+                <div>Prénom est requis</div>
+              }
+            </div>
+          }
+        </div>
+        <div class="form-group col-5">
+          <label>Nom *</label>
+          <input
+            type="text"
+            formControlName="lastName"
+            class="form-control"
+            [ngClass]="{ 'is-invalid': submitted && form['lastName'].errors }"
+          />
+          @if (submitted && form['lastName'].errors) {
+            <div class="invalid-feedback">
+              @if (form['lastName'].errors?.['required']) {
+                <div>Nom est requis</div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Email *</label>
+        <input
+          type="email"
+          formControlName="email"
+          class="form-control"
+          [ngClass]="{ 'is-invalid': submitted && form['email'].errors }"
+        />
+        @if (submitted && form['email'].errors) {
+          <div class="invalid-feedback">
+            @if (form['email'].errors?.['required']) {
+              <div>Email est requis</div>
+            }
+            @if (form['email'].errors?.['email']) {
+              <div>Email invalide</div>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="form-group">
+        <label>Formation *</label>
+        <select
+          formControlName="training"
+          class="form-control"
+          [ngClass]="{ 'is-invalid': submitted && form['training'].errors }"
+        >
+          <option value="">Sélectionner une formation</option>
+          <option value="Java Full Stack">Java Full Stack</option>
+          <option value="Spring Boot">Spring Boot</option>
+          <option value="DevOps">DevOps</option>
+          <option value="Data Science">Data Science</option>
+          <option value="Cloud Computing">Cloud Computing</option>
+          <option value="Cybersécurité">Cybersécurité</option>
+        </select>
+        @if (submitted && form['training'].errors) {
+          <div class="invalid-feedback">
+            @if (form['training'].errors?.['required']) {
+              <div>Formation est requise</div>
+            }
+          </div>
+        }
+      </div>
+
+      <div class="text-center">
+        <button class="btn btn-primary mr-1">Créer</button>
+        <button class="btn btn-secondary" type="button" (click)="onCancel()">
+          Annuler
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

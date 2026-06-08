@@ -1,0 +1,72 @@
+<div class="container">
+  <div class="header">
+    <h1>Liste des Étudiants</h1>    
+  </div>
+
+  <div class="toolbar">
+    <div class="search-box">
+      <input
+        type="text"
+        placeholder="🔍 Rechercher par nom, prénom "
+        (keyup)="searchStudents($event)"
+        class="search-input"
+      />
+    </div>
+    <button class="btn-add" (click)="navigateToCreate()">
+      ➕ Add New Student
+    </button>
+  </div>
+
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Matricule</th>
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>Email</th>
+          <th>Formation</th>
+          <th>Date Création</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (loading) {
+          <tr class="loading-row">
+            <td colspan="7">Chargement des étudiants...</td>
+          </tr>
+        } @else {
+          @for (student of filteredStudents; track student.id) {
+            <tr>
+              <td>{{ student.matricule }}</td>
+              <td>{{ student.lastName }}</td>
+              <td>{{ student.firstName }}</td>
+              <td>{{ student.email }}</td>
+              <td>{{ student.training }}</td>
+              <td>{{ formatDate(student.created_at) }}</td>
+              <td>
+                <div class="action-buttons">
+                  @if (student.id) {
+                  <button class="btn-view" (click)="navigateToDetails(student.id!)">
+                    👁️ View
+                  </button>
+                  <button class="btn-update" (click)="navigateToUpdate(student.id!)">
+                    ✏️ Update
+                  </button>
+                  <button class="btn-delete" (click)="navigateToDelete(student.id!)">
+                    🗑️ Delete
+                  </button>
+                }
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr class="empty-row">
+              <td colspan="7">Aucun étudiant trouvé</td>
+            </tr>
+          }
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

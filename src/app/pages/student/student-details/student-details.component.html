@@ -1,0 +1,47 @@
+<div class="card">
+  <h5 class="card-header">📄 Détails de l'étudiant</h5>
+  <div class="card-body">
+    @if (loading) {
+      <div class="text-center">Chargement...</div>
+    } @else {
+      <div class="details-container">
+        <div class="detail-row">
+          <strong>🆔 ID :</strong>
+          <span>{{ student.id }}</span>
+        </div>
+        <div class="detail-row">
+          <strong>🎓 Matricule :</strong>
+          <span>{{ student.matricule }}</span>
+        </div>
+        <div class="detail-row">
+          <strong>👤 Prénom :</strong>
+          <span>{{ student.firstName }}</span>
+        </div>
+        <div class="detail-row">
+          <strong>👥 Nom :</strong>
+          <span>{{ student.lastName }}</span>
+        </div>
+        <div class="detail-row">
+          <strong>📧 Email :</strong>
+          <span>{{ student.email }}</span>
+        </div>
+        <div class="detail-row">
+          <strong>📚 Formation :</strong>
+          <span>{{ student.training }}</span>
+        </div>
+        <div class="detail-row">
+          <strong>📅 Créé le :</strong>
+          <span>{{ formatDate(student.created_at) }}</span>
+        </div>
+        <div class="detail-row">
+          <strong>🔄 Mis à jour le :</strong>
+          <span>{{ formatDate(student.updated_at) }}</span>
+        </div>
+      </div>
+    }
+
+    <div class="text-center">
+      <button class="btn btn-secondary" (click)="goBack()">Retour à la liste</button>
+    </div>
+  </div>
+</div>

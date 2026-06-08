@@ -1,5 +1,5 @@
 <div class="card m-3">
-  <h5 class="card-header">Login Form</h5>
+  <h5 class="card-header">Connexion</h5>
   <div class="card-body">
     <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
       
@@ -37,7 +37,7 @@
         }
       </div>
       <div class="text-center">
-        <button class="btn btn-primary mr-1" [disabled]="loading" type="submit">Login
+        <button class="btn btn-primary mr-1" [disabled]="loading" type="submit">
             @if (loading) {
             <span>Connexion en cours...</span>
           } @else {

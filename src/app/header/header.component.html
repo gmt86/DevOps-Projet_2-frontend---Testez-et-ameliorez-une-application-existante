@@ -1,10 +1,30 @@
 <header>
-<h1>EtuBibliothèque</h1>
-<div>
-    <nav>
-        <a routerLink="" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}"> Home</a>
-        <a routerLink="register" routerLinkActive="active" >Register</a>
-        <a routerLink="login" routerLinkActive="active">Login</a>
-    </nav>
-</div>
+  <h1>EtuBibliothèque</h1>
 </header>
+<div>
+  <nav>
+    <ul class="nav-menu">
+      <li><a routerLink="" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}">🏠 Home</a></li>
+      
+       <!-- Afficher seulement si non connecté -->
+    @if (!authService.isAuthenticated()) {
+
+      <li><a routerLink="register" routerLinkActive="active">📝 Register</a></li>
+      <li><a routerLink="login" routerLinkActive="active">🔐 Login</a></li>
+    }
+
+     <!-- Afficher seulement si connecté -->
+    @if (authService.isAuthenticated()) {
+      <li class="dropdown" (mouseenter)="openDropdown()" (mouseleave)="closeDropdown()">
+        <a class="dropdown-btn">👨‍🎓 Gérer étudiant ▼</a>
+        <ul class="dropdown-content" [class.show]="isDropdownOpen">
+          <li><a routerLink="students" routerLinkActive="active">📋 Liste des étudiants</a></li>
+          <li><a routerLink="students/create" routerLinkActive="active">➕ Créer étudiant</a></li>
+        </ul>
+      </li>
+       <li><button class="logout-btn" (click)="logout()">🚪 Déconnexion</button></li>
+    }
+
+    </ul>
+  </nav>
+</div>

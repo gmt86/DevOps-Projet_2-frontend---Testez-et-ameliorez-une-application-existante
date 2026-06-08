@@ -2,10 +2,11 @@ import { Component, DestroyRef, inject, OnInit } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 import { MaterialModule } from '../../shared/material.module';
-import { UserService } from '../../core/service/user.service';
 import { Register } from '../../core/models/Register';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { Route, Router } from '@angular/router';
+import { Router } from '@angular/router';
+import { UserService } from '../../core/service/user/user.service';
+
 
 @Component({
   selector: 'app-register',
@@ -15,16 +16,14 @@ import { Route, Router } from '@angular/router';
   styleUrl: './register.component.scss'
 })
 export class RegisterComponent implements OnInit {
-  private userService = inject(UserService);
+  private userService = inject(UserService);  
   private formBuilder = inject(FormBuilder);
   private destroyRef = inject(DestroyRef);
+  private router = inject(Router);
+
   registerForm: FormGroup = new FormGroup({});
   submitted: boolean = false;
-
-  constructor (private router: Router) {
     
-  }
-
   ngOnInit() {
     this.registerForm = this.formBuilder.group(
       {
@@ -53,13 +52,15 @@ export class RegisterComponent implements OnInit {
       login: this.registerForm.get('login')?.value,
       password: this.registerForm.get('password')?.value
     };
+
+
     this.userService.register(registerUser)
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe(
       () => {
-        alert('SUCCESS!! :-)');
+        alert('Inscription réussie ! Veuillez vous connecter.');
         //  router l'utilisateur vers la page de login
-       this.router.navigateByUrl('login');
+       this.router.navigate(['/login']);
       },
     );
   }

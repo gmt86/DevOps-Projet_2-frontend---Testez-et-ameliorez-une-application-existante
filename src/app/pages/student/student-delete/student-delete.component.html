@@ -1,0 +1,34 @@
+<div class="card">
+  <h5 class="card-header">🗑️ Supprimer un étudiant</h5>
+  <div class="card-body">
+    @if (loading) {
+      <div class="text-center">Chargement...</div>
+    } @else {
+      <div class="confirmation-message">
+        <p>Êtes-vous sûr de vouloir supprimer l'étudiant suivant ?</p>
+        <div class="student-info">
+          <div class="info-row">
+            <strong>Matricule :</strong> {{ student.matricule }}
+          </div>
+          <div class="info-row">
+            <strong>Nom complet :</strong> {{ student.firstName }} {{ student.lastName }}
+          </div>
+          <div class="info-row">
+            <strong>Email :</strong> {{ student.email }}
+          </div>
+          <div class="info-row">
+            <strong>Formation :</strong> {{ student.training }}
+          </div>
+        </div>
+        <div class="warning">
+          ⚠️ Cette action est irréversible !
+        </div>
+      </div>
+
+      <div class="text-center">
+        <button class="btn btn-danger mr-1" (click)="onConfirm()">Confirmer la suppression</button>
+        <button class="btn btn-secondary" (click)="onCancel()">Annuler</button>
+      </div>
+    }
+  </div>
+</div>

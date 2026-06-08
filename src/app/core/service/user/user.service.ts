@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
-import { Register } from '../models/Register';
-import { Login } from '../models/Login';
+import { Register } from '../../models/Register';
+import { Login } from '../../models/Login';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
