@@ -73,9 +73,16 @@ export class StudentListComponent implements OnInit {
     this.router.navigate(['/students/delete', id]);
   }
 
-  formatDate(dateString?: string): string {
-    if (!dateString) return 'N/A';
-    const date = new Date(dateString);
-    return date.toLocaleDateString('fr-FR') + ' ' + date.toLocaleTimeString('fr-FR');
+  formatDate(dateValue?: Date | string): string {
+  if (!dateValue) return 'N/A';
+  
+  // Si c'est déjà une string, on la convertit en Date
+  const date = dateValue instanceof Date ? dateValue : new Date(dateValue);
+  
+  // Vérifier si la date est valide
+  if (isNaN(date.getTime())) return 'Date invalide';
+  
+  return date.toLocaleDateString('fr-FR') + ' ' + date.toLocaleTimeString('fr-FR');
   }
+
 }

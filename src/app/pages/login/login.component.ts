@@ -7,7 +7,7 @@ import { Login } from '../../core/models/Login';
 import { AuthService } from '../../core/service/auth/auth.service';
 import { ErrorHandlerService } from '../../core/service/error-handler.service';
 import { Router } from '@angular/router';
-
+import { LoginResponse } from '../../core/models/login-response';
 
 @Component({
   selector: 'app-login',
@@ -74,9 +74,10 @@ export class LoginComponent implements OnInit {
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (response: any) => {
-          // si le backend retourne { token: '...' }
-          const token = response.token || response;
-          this.handleLoginSuccess(token);
+                
+        const token = response.accessToken;
+        this.handleLoginSuccess(token);
+       
         },
         error: (error) => {
           this.handleLoginError(error);
