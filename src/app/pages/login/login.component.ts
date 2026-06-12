@@ -7,7 +7,7 @@ import { Login } from '../../core/models/Login';
 import { AuthService } from '../../core/service/auth/auth.service';
 import { ErrorHandlerService } from '../../core/service/error-handler.service';
 import { Router } from '@angular/router';
-import { LoginResponse } from '../../core/models/login-response';
+
 
 @Component({
   selector: 'app-login',
@@ -43,7 +43,7 @@ export class LoginComponent implements OnInit {
   }
 
   private checkAlreadyLoggedIn(): void {
-    // Si déjà connecté, rediriger vers la page des étudiants
+    // Si déjà connecté, rediriger vers la liste des étudiants
     if (this.authService.isAuthenticated()) {
       this.router.navigateByUrl('/students');
     }
