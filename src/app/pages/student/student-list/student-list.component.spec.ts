@@ -16,10 +16,10 @@ describe('StudentListComponent', () => {
     {
       id: 1,
       matricule: 'MAT001',
-      firstName: 'John',
-      lastName: 'Doe',
-      email: 'john.doe@example.com',
-      training: 'Java Full Stack',
+      firstName: 'Guy merlin',
+      lastName: 'Tsopfack',
+      email: 'tsopfackguy@gmail.com',
+      training: 'DevOps',
       created_at: new Date('2024-01-01T10:00:00')
     },
     {
@@ -67,4 +67,50 @@ describe('StudentListComponent', () => {
   it('should create', () => {
     expect(component).toBeTruthy();
   });
+
+
+   it('should load students on init', () => {
+    studentServiceMock.getAllStudents.mockReturnValue(of(mockStudents));
+    
+    component.ngOnInit();
+    
+    expect(studentServiceMock.getAllStudents).toHaveBeenCalled();
+    expect(component.students).toEqual(mockStudents);
+    expect(component.filteredStudents).toEqual(mockStudents);
+    expect(component.loading).toBe(false);
+  });
+
+
+   // Tests de navigation
+  describe('navigation', () => {
+    it('should navigate to create student page', () => {
+      component.navigateToCreate();
+      
+      expect(routerMock.navigate).toHaveBeenCalledWith(['/students/create']);
+    });
+
+    it('should navigate to details page with student id', () => {
+      const studentId = 1;
+      component.navigateToDetails(studentId);
+      
+      expect(routerMock.navigate).toHaveBeenCalledWith(['/students/details', studentId]);
+    });
+
+    it('should navigate to update page with student id', () => {
+      const studentId = 2;
+      component.navigateToUpdate(studentId);
+      
+      expect(routerMock.navigate).toHaveBeenCalledWith(['/students/update', studentId]);
+    });
+
+    it('should navigate to delete page with student id', () => {
+      const studentId = 3;
+      component.navigateToDelete(studentId);
+      
+      expect(routerMock.navigate).toHaveBeenCalledWith(['/students/delete', studentId]);
+    });
+  });
+
+
+
 });

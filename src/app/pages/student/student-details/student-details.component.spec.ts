@@ -12,6 +12,19 @@ describe('StudentDetailsComponent', () => {
   let routerMock: jest.Mocked<Router>;
   let activatedRouteMock: any;
 
+
+   const mockStudent: Student = {
+    id: 1,
+    matricule: 'MAT001',
+    firstName: 'Guy merlin',
+    lastName: 'Tsopfack',
+    email: 'tsopfackguy@gmail.com',
+    training: 'DevOps',
+    created_at: new Date('2026-06-10T10:00:00'),
+    updated_at: new Date('2026-06-13T14:30:00')
+  };
+
+
   beforeEach(async () => {
     // Création des mocks Jest
     studentServiceMock = {
@@ -45,5 +58,16 @@ describe('StudentDetailsComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });   
+    
+
+  // Test de navigation retour
+  it('should navigate back to students list', () => {
+    component.goBack();
+    
+    expect(routerMock.navigate).toHaveBeenCalledWith(['/students']);
   });
+
+  
+ 
 });
