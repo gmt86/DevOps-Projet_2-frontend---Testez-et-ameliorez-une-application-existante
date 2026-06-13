@@ -15,11 +15,7 @@ export class UserService {
     return this.httpClient.post('/api/register', user);
   }
 
-  // login(user: Login): Observable<string> {
-   
-  //   return this.httpClient.post('/api/login', user,{ responseType: 'text' });
-  // }
-
+  
   login(user: Login): Observable<LoginResponse> {
   return this.httpClient.post<LoginResponse>('/api/login', user);
   }
